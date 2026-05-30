@@ -1,0 +1,123 @@
+{
+  "resources": {
+    "css-grid-fr": {
+      "title": "CSS Grid `1fr` vs `minmax(0, 1fr)` vs `auto`",
+      "url": "https://css-tricks.com/snippets/css/complete-guide-grid/",
+      "key_concepts": [
+        "fr unit",
+        "minmax(0, 1fr) to allow shrinking",
+        "auto = intrinsic content size",
+        "1fr auto 1fr to center middle column"
+      ]
+    },
+    "css-align-vs-justify": {
+      "title": "Diferencia entre align-items (cross-axis) y justify-content (main-axis) en flex",
+      "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
+      "key_concepts": [
+        "align-items vertical en flex row",
+        "justify-content horizontal en flex row",
+        "flex-start ≠ center",
+        "place-self combina ambos"
+      ]
+    },
+    "css-scoping-overrides": {
+      "title": "Cuándo el CSS legacy gana al scoped — specificity y orden de cascada",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity",
+      "key_concepts": [
+        "specificity = (inline, ids, classes, elements)",
+        "orden importa cuando specificity empata",
+        "!important escapa solo por cascada, no por specificity"
+      ]
+    },
+    "django-template-comments": {
+      "title": "Django {# … #} es SOLO single-line — usar {% comment %} para multi-line",
+      "url": "https://docs.djangoproject.com/en/5.0/ref/templates/language/#comments",
+      "key_concepts": [
+        "{# ... #} solo en una línea",
+        "{% comment %}...{% endcomment %} multi-line",
+        "ambos se eliminan al render"
+      ]
+    },
+    "decimal-precision": {
+      "title": "Python Decimal + quantize + ROUND_HALF_EVEN para cálculos financieros",
+      "url": "https://docs.python.org/3/library/decimal.html",
+      "key_concepts": [
+        "Decimal evita binary float errors",
+        ".quantize(Decimal('0.01'), ROUND_HALF_EVEN) para 2 decimales",
+        "Context para precisión global",
+        "evitar mixing float + Decimal"
+      ]
+    },
+    "sql-update-safety": {
+      "title": "UPDATE/DELETE seguro — siempre WHERE + transacción + dry-run con SELECT primero",
+      "url": "https://wiki.postgresql.org/wiki/Don't_Do_This",
+      "key_concepts": [
+        "SELECT COUNT(*) WHERE [filter] antes de ejecutar UPDATE",
+        "BEGIN; ... ROLLBACK; para probar",
+        "RETURNING * para verificar afectados",
+        "EXPLAIN antes de operaciones masivas"
+      ]
+    },
+    "django-migrations-data": {
+      "title": "Django data migrations idempotentes + reverso definido",
+      "url": "https://docs.djangoproject.com/en/5.0/topics/migrations/#data-migrations",
+      "key_concepts": [
+        "RunPython(forwards, reverse) — siempre reverse aunque sea noop",
+        "operations = [...] en orden de dependencia",
+        "batches con .iterator() para tablas grandes",
+        "schema_editor para DDL en migraciones de datos"
+      ]
+    },
+    "celery-task-design": {
+      "title": "Celery tasks idempotentes + soft_time_limit + retries",
+      "url": "https://docs.celeryq.dev/en/stable/userguide/tasks.html",
+      "key_concepts": [
+        "task ID determinístico para dedup",
+        "soft_time_limit catch SoftTimeLimitExceeded",
+        "max_retries + autoretry_for",
+        "transaction.on_commit en signals para evitar race"
+      ]
+    },
+    "git-branching-strategy": {
+      "title": "Git workflow — branch per feature, no commits directos a main, conventional commits",
+      "url": "https://www.conventionalcommits.org/",
+      "key_concepts": [
+        "feat:/fix:/refactor:/chore: prefijos",
+        "branch desde la rama base actualizada, no desde tu working",
+        "atomic commits + claros + revertibles",
+        "PR pequeños"
+      ]
+    },
+    "skill-conventions": {
+      "title": "Skills de Claude Code — convención de naming, descripción y triggers",
+      "url": "https://docs.claude.com/en/docs/claude-code/skills",
+      "key_concepts": [
+        "name: kebab-case, en inglés (slug técnico)",
+        "description: especifica WHEN to use con keywords concretos",
+        "body: idioma libre, español ok",
+        "metadata se lee para matching automático"
+      ]
+    },
+    "django-orm-n-plus-1": {
+      "title": "Detectar y resolver N+1 en Django ORM con select_related y prefetch_related",
+      "url": "https://docs.djangoproject.com/en/5.0/topics/db/optimization/",
+      "key_concepts": [
+        "select_related para FK/OneToOne (JOIN)",
+        "prefetch_related para M2M y reverse FK (separate query)",
+        "annotate + Subquery para counts/avgs",
+        "django-debug-toolbar para identificar queries N"
+      ]
+    },
+    "ux-anchored-alignment": {
+      "title": "UX/UI — alignment cross-card con elemento de referencia visual",
+      "url": "https://www.smashingmagazine.com/2018/04/best-practices-for-mobile-form-design/",
+      "key_concepts": [
+        "identificar referencia visual antes de centrar",
+        "eje vertical/horizontal explícito",
+        "grid simétrico (1fr auto 1fr) reproduce centrado entre cards",
+        "visual rhythm = consistencia de columnas entre componentes"
+      ]
+    }
+  },
+  "_doc": "Curated library of study resources mapped to tech_gap keys. When sync_report.sh recommend detects a recurring tech_gap, it surfaces the matching resource. Contribute new entries via PR — keep it tight, real URLs, ~5 key_concepts per entry."
+}

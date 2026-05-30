@@ -1,0 +1,5 @@
+# Personal sync state — never commit history with real reasons/domains
+sync_state.json
+*.bak.*
+.DS_Store
+node_modules/
